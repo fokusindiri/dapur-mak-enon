@@ -33,46 +33,14 @@ export function CartProvider({
   children: ReactNode;
 }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  const [isLoaded, setIsLoaded] = useState(false);
 
-  // Membaca keranjang dari browser
+  // Kosongkan keranjang setiap kali website dibuka
   useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem(STORAGE_KEY);
-
-      if (savedCart) {
-        const parsedCart: unknown = JSON.parse(savedCart);
-
-        if (Array.isArray(parsedCart)) {
-          const validItems = parsedCart.filter(
-            (item): item is CartItem => {
-              return (
-                typeof item?.productId === "string" &&
-                products.some(
-                  (product) =>
-                    product.id === item.productId &&
-                    product.status === "available"
-                ) &&
-                Number.isInteger(item.quantity) &&
-                item.quantity > 0
-              );
-            }
-          );
-
-          setItems(validItems);
-        }
-      }
-    } catch (error) {
-      console.error("Gagal membaca keranjang:", error);
-    } finally {
-      setIsLoaded(true);
-    }
+    localStorage.removeItem(STORAGE_KEY);
   }, []);
 
-  // Menyimpan keranjang ke browser
+  // Simpan keranjang selama pengunjung menggunakan website
   useEffect(() => {
-    if (!isLoaded) return;
-
     try {
       localStorage.setItem(
         STORAGE_KEY,
@@ -81,7 +49,7 @@ export function CartProvider({
     } catch (error) {
       console.error("Gagal menyimpan keranjang:", error);
     }
-  }, [items, isLoaded]);
+  }, [items]);
 
   const addToCart = (productId: string) => {
     const product = products.find(
