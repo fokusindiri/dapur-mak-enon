@@ -60,7 +60,7 @@ export default async function Home() {
     <main className="min-h-screen bg-[#F4E9D8] text-[#3C3028]">
       {/* Hero */}
       <section className="overflow-hidden bg-[#F4E9D8]">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 md:grid-cols-2 md:py-20">
           <div>
             <span className="mb-6 inline-block rounded-full border border-[#C69B63]/50 bg-[#EFE2D0] px-4 py-2 text-sm font-semibold text-[#8C5438]">
               Kudapan Khas Melayu
@@ -93,30 +93,31 @@ export default async function Home() {
 
             <div className="mt-10 flex items-center gap-3 text-sm text-[#766456]">
               <Utensils size={19} className="text-[#8C5438]" />
-              <span>Aneka kue dan kudapan khas Melayu Belakang Padang</span>
+              <span>
+                Aneka kue dan kudapan khas Melayu Belakang Padang
+              </span>
             </div>
           </div>
 
-          <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-[2rem] bg-[#8C5438] p-8 md:min-h-[480px]">
-            <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-[#E8C99F]/30" />
-            <div className="absolute -bottom-20 -left-12 h-72 w-72 rounded-full border border-[#E8C99F]/30" />
+          {/* Hero Banner Image */}
+          <div className="relative">
+            <div className="absolute -inset-3 rounded-[2rem] bg-[#C69B63]/20 blur-xl" />
 
-            <div className="relative max-w-sm text-center text-[#F4E9D8]">
-              <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-[#E8C99F]/60">
-                <Utensils size={42} strokeWidth={1.2} />
-              </div>
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-[#E3D2BD] bg-[#EFE2D0] shadow-xl md:aspect-[5/4]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/banner-dapur-mak-enon.jpg"
+                alt="Aneka kue dan kudapan khas Dapur Mak Enon"
+                className="h-full w-full object-cover"
+              />
+            </div>
 
-              <p className="mt-7 text-sm font-medium uppercase tracking-[0.25em] text-[#E8C99F]">
+            <div className="absolute -bottom-5 left-5 rounded-2xl border border-[#E3D2BD] bg-[#FFFCF7] px-5 py-4 shadow-lg sm:left-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#9B8068]">
                 Dapur Mak Enon
               </p>
-
-              <h2 className="mt-3 text-3xl font-semibold leading-snug">
-                Sajian Tradisi, Rasa Istimewa
-              </h2>
-
-              <p className="mt-4 text-sm leading-7 text-[#F4E9D8]/80">
-                Menghadirkan aneka kue dan kudapan untuk menemani
-                momen istimewa bersama keluarga.
+              <p className="mt-1 font-bold text-[#8C5438]">
+                Sajian Tradisi Melayu, Rasa Istimewa
               </p>
             </div>
           </div>
@@ -188,18 +189,14 @@ export default async function Home() {
                     href={`/products/${product.slug}`}
                     className="block"
                   >
-                    <div className="flex aspect-square items-center justify-center bg-[#EFE2D0]">
-                      <div className="text-center text-[#8C5438]">
-                        <ShoppingBag
-                          className="mx-auto"
-                          size={52}
-                          strokeWidth={1.2}
-                        />
-                        <p className="mt-3 text-sm font-medium">
-                          {product.name}
-                        </p>
-                      </div>
-                    </div>
+                    <div className="relative aspect-square overflow-hidden bg-[#EFE2D0]">
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img
+    src={product.image}
+    alt={product.name}
+    className="h-full w-full object-cover transition duration-500 hover:scale-105"
+  />
+</div>
 
                     <div className="p-6">
                       <p className="text-sm text-[#9B8068]">
@@ -265,12 +262,17 @@ export default async function Home() {
           </p>
 
           <Link
-            href="/products"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#F4E9D8] px-7 py-4 font-semibold text-[#8C5438] transition hover:bg-white"
-          >
-            Jelajahi Menu
-            <ArrowRight size={18} />
-          </Link>
+  href="/products"
+  style={{
+    backgroundColor: "#FFFFFF",
+    color: "#70432E",
+    border: "2px solid #70432E",
+  }}
+  className="mt-8 inline-flex items-center gap-2 rounded-full px-8 py-4 text-lg font-extrabold shadow-md transition duration-300 hover:bg-[#EFE2D0]"
+>
+  <span style={{ color: "#70432E" }}>Jelajahi Menu</span>
+  <ArrowRight size={20} color="#70432E" />
+</Link>
         </div>
       </section>
 

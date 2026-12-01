@@ -48,16 +48,12 @@ export default function AboutPage() {
 
       <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
-          <div className="flex min-h-[300px] items-center justify-center rounded-3xl bg-slate-100 p-10">
-            <div className="text-center">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-brand text-3xl font-bold text-white">
-                {business.name.charAt(0)}
-              </div>
-
-              <p className="mt-5 font-semibold text-slate-700">
-                {business.name}
-              </p>
-            </div>
+          <div className="relative min-h-[300px] overflow-hidden rounded-3xl md:min-h-[450px]">
+            <img
+              src="/images/products/tentang-dapur-mak-enon.jpg"
+              alt="Dapur Mak Enon"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </div>
 
           <div>

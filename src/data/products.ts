@@ -48,7 +48,7 @@ export const products: Product[] = [
     category: "Kudapan Gurih",
     description: "Risoles dengan isian kentang dan wortel.",
     status: "available",
-    featured: true,
+    featured: false,
   },
   {
     id: "PRD005",

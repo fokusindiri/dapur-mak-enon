@@ -91,25 +91,26 @@ export default function ProductsPage() {
                 className="overflow-hidden rounded-2xl border border-[#E3D2BD] bg-[#FFFCF7] transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <Link href={`/products/${product.slug}`}>
-                  <div className="relative flex aspect-square items-center justify-center bg-[#EFE2D0]">
-                    <div className="px-3 text-center text-[#8C5438]">
-                      <ShoppingBag
-                        className="mx-auto"
-                        size={42}
-                        strokeWidth={1.2}
-                      />
+                  <div className="relative aspect-square overflow-hidden bg-[#EFE2D0]">
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img
+    src={product.image}
+    alt={product.name}
+    className="h-full w-full object-cover transition duration-500 hover:scale-105"
+  />
 
-                      <p className="mt-3 text-xs font-medium">
-                        {product.name}
-                      </p>
-                    </div>
+  {product.featured && (
+    <span className="absolute left-3 top-3 rounded-full bg-[#8C5438] px-3 py-1 text-xs font-semibold text-white shadow-md">
+      Produk Unggulan
+    </span>
+  )}
 
-                    {product.status === "out_of_stock" && (
-                      <span className="absolute left-3 top-3 rounded-full bg-[#3C3028]/90 px-3 py-1 text-xs font-semibold text-white">
-                        Stok Habis
-                      </span>
-                    )}
-                  </div>
+  {product.status === "out_of_stock" && (
+    <span className="absolute right-3 top-3 rounded-full bg-[#3C3028]/90 px-3 py-1 text-xs font-semibold text-white">
+      Stok Habis
+    </span>
+  )}
+</div>
 
                   <div className="p-4 sm:p-5">
                     <p className="text-xs text-[#9B8068]">

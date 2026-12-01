@@ -5,9 +5,9 @@ export const business = {
   tagline: "Aneka Kue dan Kudapan Khas Melayu Belakang Padang",
 
   description:
-  "Dapur Mak Enon menyediakan aneka kue dan kudapan khas Melayu Belakang Padang. Nikmati berbagai pilihan kue, brownies, dan camilan untuk menemani setiap momen.",
+    "Dapur Mak Enon menyediakan aneka kue dan kudapan khas Melayu Belakang Padang. Nikmati berbagai pilihan kue, brownies, dan camilan untuk menemani setiap momen.",
 
-  logo: "",
+  logo: "/logo-dapur-mak-enon.jpg",
   favicon: "/favicon.ico",
 
   whatsapp: "62895356760256",
@@ -15,12 +15,11 @@ export const business = {
 
   address: "",
   mapsUrl: "",
-
-  socialMedia: {
-    instagram: "",
-    facebook: "",
-    tiktok: "",
-  },
+socialMedia: {
+  instagram: "https://www.instagram.com/dapur_mak_enon/",
+  facebook: "",
+  tiktok: "",
+},
 
   operatingHours: [
     {
