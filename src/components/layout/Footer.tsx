@@ -2,9 +2,6 @@
 import Link from "next/link";
 import { business } from "@/config/business";
 import {
-  Camera,
-  Users,
-  Music2,
   MapPin,
   Mail,
   Clock,
@@ -18,24 +15,6 @@ const navigation = [
 ];
 
 export default function Footer() {
-  const socialLinks = [
-    {
-      name: "Instagram",
-      url: business.socialMedia.instagram,
-      icon: Camera,
-    },
-    {
-      name: "Facebook",
-      url: business.socialMedia.facebook,
-      icon: Users,
-    },
-    {
-      name: "TikTok",
-      url: business.socialMedia.tiktok,
-      icon: Music2,
-    },
-  ].filter((social) => social.url);
-
   return (
     <footer className="border-t border-[#E3D2BD] bg-[#3C3028] text-[#F4E9D8]">
       <div className="mx-auto max-w-7xl px-6 py-14">
@@ -53,24 +32,36 @@ export default function Footer() {
               {business.description}
             </p>
 
-            {socialLinks.length > 0 && (
-              <div className="mt-6 flex items-center gap-3">
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
+            {business.socialMedia.instagram && (
+              <div className="mt-6">
+                <h3 className="mb-4 text-sm font-semibold text-[#C69B63]">
+                  Ikuti Sosial Media Kami
+                </h3>
 
-                  return (
-                    <a
-                      key={social.name}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.name}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#806B57] text-[#F4E9D8] transition hover:border-[#C69B63] hover:bg-[#8C5438]"
-                    >
-                      <Icon size={18} />
-                    </a>
-                  );
-                })}
+                <a
+                  href={business.socialMedia.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram Dapur Mak Enon"
+                  title="Instagram"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#806B57] text-[#F4E9D8] transition hover:border-[#C69B63] hover:bg-[#8C5438]"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="18" cy="6" r="1" fill="currentColor" />
+                  </svg>
+                </a>
               </div>
             )}
           </div>

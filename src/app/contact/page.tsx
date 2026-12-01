@@ -56,27 +56,47 @@ function getSocialProfile(platform: SocialPlatform, value: string) {
 function SocialLogo({ platform }: { platform: SocialPlatform }) {
   if (platform === "instagram") {
     return (
-      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none"
-        stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        className="h-6 w-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+      >
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        <circle
+          cx="17.5"
+          cy="6.5"
+          r="1"
+          fill="currentColor"
+          stroke="none"
+        />
       </svg>
     );
   }
 
   if (platform === "facebook") {
     return (
-      <svg viewBox="0 0 24 24" className="h-6 w-6"
-        fill="currentColor" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        className="h-6 w-6"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.078V12h3.047V9.356c0-3.007 1.792-4.668 4.532-4.668 1.312 0 2.686.234 2.686.234v2.953h-1.512c-1.49 0-1.954.925-1.954 1.874V12h3.328l-.532 3.47h-2.796v8.38A12.002 12.002 0 0 0 24 12" />
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6"
-      fill="currentColor" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-6 w-6"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.31V2h-3.48v13.67a2.89 2.89 0 0 1-2.89 2.89 2.89 2.89 0 1 1 2.89-2.89c0-.17-.02-.34-.05-.5v-3.55a6.37 6.37 0 1 0 3.53 5.68V9.38a8.27 8.27 0 0 0 4.84 1.56V7.46a4.85 4.85 0 0 1-1.07-.77Z" />
     </svg>
   );
@@ -160,8 +180,12 @@ export default function ContactPage() {
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EFE2D0] text-[#8C5438]">
                     <MessageCircle size={23} />
                   </div>
+
                   <div>
-                    <h3 className="font-semibold text-[#3C3028]">WhatsApp</h3>
+                    <h3 className="font-semibold text-[#3C3028]">
+                      WhatsApp
+                    </h3>
+
                     <a
                       href={whatsappUrl}
                       target="_blank"
@@ -179,8 +203,12 @@ export default function ContactPage() {
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EFE2D0] text-[#8C5438]">
                     <Mail size={23} />
                   </div>
+
                   <div>
-                    <h3 className="font-semibold text-[#3C3028]">Email</h3>
+                    <h3 className="font-semibold text-[#3C3028]">
+                      Email
+                    </h3>
+
                     <a
                       href={"mailto:" + business.email}
                       className="mt-1 inline-block text-sm text-[#8C5438] hover:underline"
@@ -196,8 +224,12 @@ export default function ContactPage() {
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EFE2D0] text-[#8C5438]">
                     <MapPin size={23} />
                   </div>
+
                   <div>
-                    <h3 className="font-semibold text-[#3C3028]">Alamat</h3>
+                    <h3 className="font-semibold text-[#3C3028]">
+                      Alamat
+                    </h3>
+
                     <p className="mt-1 text-sm leading-6 text-[#766456]">
                       {business.address}
                     </p>
@@ -241,12 +273,16 @@ export default function ContactPage() {
                         <span className="block font-semibold text-[#3C3028]">
                           {item.label}
                         </span>
+
                         <span className="block truncate text-sm text-[#9B8068]">
                           {item.profile!.username}
                         </span>
                       </span>
 
-                      <ExternalLink size={17} className="text-[#9B8068]" />
+                      <ExternalLink
+                        size={17}
+                        className="text-[#9B8068]"
+                      />
                     </a>
                   ))}
                 </div>
@@ -281,6 +317,7 @@ export default function ContactPage() {
                   <span className="font-semibold text-[#3C3028]">
                     {schedule.day}
                   </span>
+
                   <span className="text-sm text-[#766456]">
                     {schedule.hours}
                   </span>
@@ -294,7 +331,7 @@ export default function ContactPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8C5438] px-6 py-4 font-semibold text-white transition hover:bg-[#70432E]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#6B3523] px-6 py-4 font-bold text-white shadow-md transition-all duration-200 hover:bg-[#4F271B] hover:shadow-lg"
                 >
                   <MessageCircle size={19} />
                   Hubungi Dapur Mak Enon
